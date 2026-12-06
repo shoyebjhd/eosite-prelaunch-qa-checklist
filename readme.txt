@@ -1,51 +1,32 @@
-=== LaunchGate - Pre-Launch QA Checklist ===
+=== LaunchGate ===
 Contributors: abdullahalshoyeb
-Tags: checklist, qa, core web vitals, technical seo, elementor
-Requires at least: 6.0
-Tested up to: 6.7
+Tags: checklist, pre-launch, qa, site health, seo audit
+Requires at least: 6.2
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Zero frontend overhead 15-point pre-launch QA checklist inspecting SEO visibility, autoload cap, HTTPS, PHP 8.1+, cache & Elementor CSS.
+Visual 25-point WordPress pre-launch QA flight deck with live HTTP probes, fix guidance, manual agency sign-off & printable Launch Certificate.
 
 == Description ==
 
-**LaunchGate** brings a battle-tested 15-vector WordPress pre-launch audit directly into **Tools -> LaunchGate QA** and WP-CLI (`wp eosite-qa run`) with one-click Markdown handoff reports.
+**LaunchGate** verifies 25 critical WordPress SEO, Performance, Security, Content, and Server Runtime checks plus a persistent 6-point manual sign-off list and printable client Launch Certificate.
 
-= 15 Pre-Launch Checks Included =
+= Key Features =
 
-1. Search engine indexing visibility (`blog_public = 1`)
-2. `WP_DEBUG_DISPLAY` production safety
-3. WordPress 6.6+ `wp_options` autoload payload size vs `450 KB` / `800 KB`
-4. Canonical `https://` enforcement (`siteurl` & `home`)
-5. Pretty permalink configuration
-6. Default WordPress tagline replacement
-7. XML-RPC attack surface check
-8. Default `admin` username exposure check
-9. Active external persistent object cache (`Redis` / `Memcached`)
-10. Elementor external CSS print method
-11. Missing featured thumbnails across recent pages/posts
-12. Named IANA timezone check
-13. PHP 8.1+ modern runtime check
-14. `wp-content/uploads/.htaccess` PHP execution guard
-15. `DISALLOW_FILE_EDIT` lock
+* **Launch Readiness Score Ring & Category Bars:** Instant visual readiness overview across SEO, Performance, Security, Content, and Server Runtime.
+* **25 Deterministic Checks + Live HTTP Probes:** Verifies `blog_public`, HTTPS, permalinks, Privacy Policy, `/wp-sitemap.xml`, `/robots.txt`, autoload KB, OPcache, `WP_MEMORY_LIMIT`, `DISALLOW_FILE_EDIT`, `WP_DEBUG_DISPLAY`, uploads `.htaccess`, XML-RPC, default `admin` user, table prefix, and more.
+* **Expandable Fix Guidance & Client Launch Certificate:** Copy clean Markdown or print/save a formatted PDF handoff certificate directly from `wp-admin`.
 
 == Installation ==
 
-1. Install and activate `launchgate.zip`.
-2. Open **Tools -> LaunchGate QA** to review findings and copy your client handoff Markdown report.
-
-== Frequently Asked Questions ==
-
-= Does LaunchGate slow down the public website? =
-No. Zero hooks run on frontend page requests; checks run strictly on demand inside **Tools -> LaunchGate QA** or `wp eosite-qa run`.
+1. Upload `launchgate.zip` via **Plugins -> Add New -> Upload Plugin** and activate.
+2. Open **Tools -> LaunchGate QA** before going live.
 
 == Changelog ==
 
-= 1.1.1 =
-* Updated to standalone brand `LaunchGate`, aligned `Contributors: abdullahalshoyeb`, and expanded FAQ copy.
-
-= 1.1.0 =
-* Expanded from 12 to 15 QA checks, added Markdown handoff summary box, Plugins action link, and prepared `$wpdb` autoload audit.
+= 2.0.0 =
+* Expanded from 15 to 25 automated checks with live HTTP sitemap/robots probes, visual score ring, category health bars, manual agency sign-off checklist, and print PDF support.
+* Fixed text-domain alignment and header compliance for WordPress 7.1.
