@@ -3,7 +3,7 @@
  * Plugin Name:       LaunchGate
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Visual 25-point pre-launch production flight deck across Technical SEO, Performance, Security, Content & Server Runtime — plus live robots.txt/sitemap HTTP probes, expandable fix guidance, persistent 6-point manual agency QA sign-off, Printable PDF/Markdown Launch Certificate, and WP-CLI runner.
- * Version:           2.0.0
+ * Version:           2.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_PRELAUNCH_QA_VER', '2.0.0' );
+define( 'EOSITE_PRELAUNCH_QA_VER', '2.1.0' );
 define( 'LGATE_URL', plugin_dir_url( __FILE__ ) );
 define( 'LGATE_MANUAL_OPT', 'lgate_manual_qa_signoff' );
 
@@ -421,6 +421,25 @@ function eosite_prelaunch_qa_render_admin() {
 		$notice_msg = __( 'Manual agency sign-off items saved to Launch Certificate.', 'launchgate' );
 	}
 
+	$dom_probe = null;
+	if ( isset( $_POST['lgate_run_dom_probe'] ) && check_admin_referer( 'lgate_dom_probe_nonce' ) ) {
+		$rsp = wp_remote_get( home_url( '/' ), array( 'timeout' => 8, 'redirection' => 3 ) );
+		if ( ! is_wp_error( $rsp ) ) {
+			$html      = (string) wp_remote_retrieve_body( $rsp );
+			$code      = (int) wp_remote_retrieve_response_code( $rsp );
+			$has_desc  = (bool) preg_match( '/<meta[^>]+name=["\']description["\'][^>]+content=["\'][^"\']+["\']/i', $html );
+			$h1_count  = preg_match_all( '/<h1\b/i', $html );
+			$mixed_cnt = is_ssl() ? preg_match_all( '/(?:src|href)=["\']http:\/\/(?!localhost)/i', $html ) : 0;
+			$dom_probe = array(
+				'code'      => $code,
+				'has_desc'  => $has_desc,
+				'h1_count'  => (int) $h1_count,
+				'mixed_cnt' => (int) $mixed_cnt,
+			);
+			$notice_msg = __( 'Live Homepage DOM & Mixed-Content probe finished.', 'launchgate' );
+		}
+	}
+
 	$checked_manual = get_option( LGATE_MANUAL_OPT, array() );
 	if ( ! is_array( $checked_manual ) ) {
 		$checked_manual = array();
@@ -481,10 +500,26 @@ function eosite_prelaunch_qa_render_admin() {
 				<p><?php esc_html_e( 'Deterministic SEO, Performance, Security, Content & Server checks plus manual sign-off tracking and print-ready Client Launch Certificates.', 'launchgate' ); ?></p>
 			</div>
 			<div class="lg-hero-actions">
+				<form method="post" action="" style="display:inline;">
+					<?php wp_nonce_field( 'lgate_dom_probe_nonce' ); ?>
+					<button type="submit" name="lgate_run_dom_probe" class="lg-btn lg-btn-ghost"><?php esc_html_e( 'Probe Live HTML & SSL', 'launchgate' ); ?></button>
+				</form>
 				<button type="button" id="lg-copy-md" class="lg-btn lg-btn-primary" data-md="<?php echo esc_attr( $markdown_report ); ?>"><?php esc_html_e( 'Copy Certificate Markdown', 'launchgate' ); ?></button>
 				<button type="button" id="lg-print-cert" class="lg-btn lg-btn-ghost"><?php esc_html_e( 'Print / Save PDF', 'launchgate' ); ?></button>
 			</div>
 		</div>
+
+		<?php if ( is_array( $dom_probe ) ) : ?>
+			<div class="lg-panel" style="margin-bottom:14px;">
+				<h2><?php esc_html_e( 'Live Homepage HTML, Meta & Mixed-Content Probe', 'launchgate' ); ?></h2>
+				<p style="margin:6px 0 0;">
+					<strong><?php esc_html_e( 'HTTP:', 'launchgate' ); ?></strong> <?php echo esc_html( (string) $dom_probe['code'] ); ?> &bull;
+					<strong><?php esc_html_e( 'Meta Description:', 'launchgate' ); ?></strong> <?php echo $dom_probe['has_desc'] ? esc_html__( 'Present', 'launchgate' ) : esc_html__( 'Missing', 'launchgate' ); ?> &bull;
+					<strong><?php esc_html_e( 'H1 Count:', 'launchgate' ); ?></strong> <?php echo esc_html( (string) $dom_probe['h1_count'] ); ?> &bull;
+					<strong><?php esc_html_e( 'Insecure http:// Assets:', 'launchgate' ); ?></strong> <?php echo esc_html( (string) $dom_probe['mixed_cnt'] ); ?>
+				</p>
+			</div>
+		<?php endif; ?>
 
 		<div class="lg-kpi-grid">
 			<div class="lg-card lg-gauge-card lg-tone-<?php echo esc_attr( $tone ); ?>">
