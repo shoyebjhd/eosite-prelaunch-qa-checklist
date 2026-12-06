@@ -4,15 +4,15 @@ Tags: qa, launch-checklist, core-web-vitals, technical-seo, elementor
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Zero frontend overhead pre-launch QA checklist executing 12 deterministic SEO, CWV, security, and Elementor readiness checks inside Tools -> Pre-Launch QA & WP-CLI.
+Zero frontend overhead pre-launch QA checklist executing 15 deterministic SEO, CWV, security & Elementor readiness checks inside Tools -> Pre-Launch QA.
 
 == Description ==
 
-**EOSITE Pre-Launch QA & CWV Auditor** brings a 12-vector technical agency go-live checklist into **Tools -> Pre-Launch QA** and WP-CLI (`wp eosite-qa run`).
+**EOSITE Pre-Launch QA & CWV Auditor** brings a 15-vector technical agency go-live checklist into **Tools -> Pre-Launch QA** (with copy-paste Markdown client handoff summary) and WP-CLI (`wp eosite-qa run`).
 
 = Key Checks Included =
 
@@ -28,13 +28,27 @@ Zero frontend overhead pre-launch QA checklist executing 12 deterministic SEO, C
 10. Elementor external CSS print method
 11. Missing featured thumbnails across recent pages/posts
 12. Named IANA timezone setting
+13. PHP 8.1+ runtime verification
+14. `wp-content/uploads/.htaccess` PHP execution guard
+15. `DISALLOW_FILE_EDIT` theme/plugin editor lock
 
 == Installation ==
 
-1. Upload `eosite-prelaunch-qa-checklist` to `/wp-content/plugins/` or upload the `.zip` via **Plugins -> Add New**.
+1. Upload `eosite-prelaunch-qa-checklist` to `/wp-content/plugins/` or install the `.zip` via **Plugins -> Add New**.
 2. Activate and visit **Tools -> Pre-Launch QA**.
 
+== Frequently Asked Questions ==
+
+= Does this plugin add any scripts, styles, or database queries to the public frontend? =
+No. All 15 checks run exclusively on demand when opening **Tools -> Pre-Launch QA** or calling `wp eosite-qa run`.
+
+= Can I export QA findings for client handoff? =
+Yes. Scroll below the table in **Tools -> Pre-Launch QA** to copy the ready-made Markdown audit summary.
+
 == Changelog ==
+
+= 1.1.0 =
+* Expanded from 12 to 15 QA checks (PHP 8.1+ runtime, uploads guard, `DISALLOW_FILE_EDIT`), added Markdown handoff export, Plugins list action link, and WordPress.org Plugin Check hardening.
 
 = 1.0.0 =
 * Initial release with 12 read-only agency QA checks and WP-CLI `wp eosite-qa run`.
