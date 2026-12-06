@@ -3,7 +3,7 @@
  * Plugin Name:       LaunchGate
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Visual 25-point pre-launch production flight deck across Technical SEO, Performance, Security, Content & Server Runtime — plus live robots.txt/sitemap HTTP probes, expandable fix guidance, persistent 6-point manual agency QA sign-off, Printable PDF/Markdown Launch Certificate, and WP-CLI runner.
- * Version:           2.1.0
+ * Version:           2.2.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_PRELAUNCH_QA_VER', '2.1.0' );
+define( 'EOSITE_PRELAUNCH_QA_VER', '2.2.0' );
 define( 'LGATE_URL', plugin_dir_url( __FILE__ ) );
 define( 'LGATE_MANUAL_OPT', 'lgate_manual_qa_signoff' );
 
