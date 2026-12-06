@@ -1,17 +1,17 @@
 <?php
 /**
- * Plugin Name:       EOSITE Pre-Launch QA & CWV Auditor
+ * Plugin Name:       LaunchGate - Pre-Launch QA Checklist
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Executes 15 deterministic WordPress, Elementor & Technical SEO pre-launch QA checks (autoload size, search indexing visibility, HTTPS, PHP 8.1+ runtime, uploads PHP lock, WP_DEBUG_DISPLAY, permalinks, XML-RPC, object cache, Elementor CSS mode, missing featured images, WP-Cron health) with Markdown handoff export and zero frontend overhead.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.0
  * Tested up to:      6.7
  * Requires PHP:      7.4
- * Author:            Abdullah Al Shoyeb (EOSITE)
+ * Author:            Abdullah Al Shoyeb
  * Author URI:        https://eosite.com/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       eosite-prelaunch-qa-checklist
+ * Text Domain:       launchgate
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,7 +32,7 @@ function eosite_prelaunch_qa_action_links( $links ) {
 		sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( admin_url( 'tools.php?page=eosite-prelaunch-qa' ) ),
-			esc_html__( 'Run 15-Point QA', 'eosite-prelaunch-qa-checklist' )
+			esc_html__( 'Run 15-Point QA', 'launchgate' )
 		)
 	);
 	return $links;
@@ -52,22 +52,22 @@ function eosite_prelaunch_qa_run_checks() {
 	$pub      = (string) get_option( 'blog_public', '1' );
 	$checks[] = array(
 		'id'     => '01',
-		'label'  => __( 'Search Engine Indexing (blog_public)', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'Search Engine Indexing (blog_public)', 'launchgate' ),
 		'status' => '1' === $pub ? 'PASS' : 'FAIL',
 		'detail' => '1' === $pub
-			? __( 'Visible to search crawlers (blog_public = 1).', 'eosite-prelaunch-qa-checklist' )
-			: __( 'BLOCKED: "Discourage search engines" is checked!', 'eosite-prelaunch-qa-checklist' ),
+			? __( 'Visible to search crawlers (blog_public = 1).', 'launchgate' )
+			: __( 'BLOCKED: "Discourage search engines" is checked!', 'launchgate' ),
 	);
 
 	// 2. WP_DEBUG_DISPLAY off in production
 	$dbg_disp = defined( 'WP_DEBUG_DISPLAY' ) && WP_DEBUG_DISPLAY;
 	$checks[] = array(
 		'id'     => '02',
-		'label'  => __( 'WP_DEBUG_DISPLAY Disabled', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'WP_DEBUG_DISPLAY Disabled', 'launchgate' ),
 		'status' => ! $dbg_disp ? 'PASS' : 'WARN',
 		'detail' => ! $dbg_disp
-			? __( 'Frontend PHP error display is disabled.', 'eosite-prelaunch-qa-checklist' )
-			: __( 'WP_DEBUG_DISPLAY is enabled — disable before public launch.', 'eosite-prelaunch-qa-checklist' ),
+			? __( 'Frontend PHP error display is disabled.', 'launchgate' )
+			: __( 'WP_DEBUG_DISPLAY is enabled - disable before public launch.', 'launchgate' ),
 	);
 
 	// 3. wp_options Autoload Budget (< 450 KB ideal, < 800 KB core cap)
@@ -83,11 +83,11 @@ function eosite_prelaunch_qa_run_checks() {
 	$autoload_kb    = round( $autoload_bytes / 1024, 1 );
 	$checks[]       = array(
 		'id'     => '03',
-		'label'  => __( 'wp_options Autoload Size', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'wp_options Autoload Size', 'launchgate' ),
 		'status' => $autoload_kb <= 450 ? 'PASS' : ( $autoload_kb <= 800 ? 'WARN' : 'FAIL' ),
 		'detail' => sprintf(
 			/* translators: %s: kilobytes */
-			__( '%s KB loaded globally (target < 450 KB; WP cap 800 KB).', 'eosite-prelaunch-qa-checklist' ),
+			__( '%s KB loaded globally (target < 450 KB; WP cap 800 KB).', 'launchgate' ),
 			$autoload_kb
 		),
 	);
@@ -98,22 +98,22 @@ function eosite_prelaunch_qa_run_checks() {
 	$https_ok = 0 === stripos( $siteurl, 'https://' ) && 0 === stripos( $home, 'https://' );
 	$checks[] = array(
 		'id'     => '04',
-		'label'  => __( 'HTTPS Canonical URLs', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'HTTPS Canonical URLs', 'launchgate' ),
 		'status' => $https_ok ? 'PASS' : 'FAIL',
 		'detail' => $https_ok
-			? __( 'Both siteurl and home enforce HTTPS.', 'eosite-prelaunch-qa-checklist' )
-			: __( 'Mixed or plain HTTP canonical URL detected.', 'eosite-prelaunch-qa-checklist' ),
+			? __( 'Both siteurl and home enforce HTTPS.', 'launchgate' )
+			: __( 'Mixed or plain HTTP canonical URL detected.', 'launchgate' ),
 	);
 
 	// 5. Pretty Permalinks Enabled
 	$perma    = (string) get_option( 'permalink_structure', '' );
 	$checks[] = array(
 		'id'     => '05',
-		'label'  => __( 'SEO-Friendly Permalinks', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'SEO-Friendly Permalinks', 'launchgate' ),
 		'status' => '' !== $perma ? 'PASS' : 'FAIL',
 		'detail' => '' !== $perma
-			? __( 'Structure: ', 'eosite-prelaunch-qa-checklist' ) . $perma
-			: __( 'Plain ?p=123 permalinks active.', 'eosite-prelaunch-qa-checklist' ),
+			? __( 'Structure: ', 'launchgate' ) . $perma
+			: __( 'Plain ?p=123 permalinks active.', 'launchgate' ),
 	);
 
 	// 6. Default WordPress Tagline Cleared
@@ -121,44 +121,44 @@ function eosite_prelaunch_qa_run_checks() {
 	$is_default_tagline = false !== stripos( $tagline, 'Just another WordPress site' );
 	$checks[]           = array(
 		'id'     => '06',
-		'label'  => __( 'Default Tagline Replaced', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'Default Tagline Replaced', 'launchgate' ),
 		'status' => ! $is_default_tagline ? 'PASS' : 'WARN',
 		'detail' => ! $is_default_tagline
-			? __( 'Custom tagline configured.', 'eosite-prelaunch-qa-checklist' )
-			: __( 'Replace default "Just another WordPress site" tagline.', 'eosite-prelaunch-qa-checklist' ),
+			? __( 'Custom tagline configured.', 'launchgate' )
+			: __( 'Replace default "Just another WordPress site" tagline.', 'launchgate' ),
 	);
 
 	// 7. XML-RPC Exposure Check
 	$xmlrpc_enabled = (bool) apply_filters( 'xmlrpc_enabled', true );
 	$checks[]       = array(
 		'id'     => '07',
-		'label'  => __( 'XML-RPC Attack Surface', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'XML-RPC Attack Surface', 'launchgate' ),
 		'status' => ! $xmlrpc_enabled ? 'PASS' : 'WARN',
 		'detail' => ! $xmlrpc_enabled
-			? __( 'XML-RPC filter disabled.', 'eosite-prelaunch-qa-checklist' )
-			: __( 'XML-RPC enabled via PHP filter (verify server/WAF rule).', 'eosite-prelaunch-qa-checklist' ),
+			? __( 'XML-RPC filter disabled.', 'launchgate' )
+			: __( 'XML-RPC enabled via PHP filter (verify server/WAF rule).', 'launchgate' ),
 	);
 
 	// 8. Default "admin" Username Exposure Check
 	$admin_user = get_user_by( 'login', 'admin' );
 	$checks[]   = array(
 		'id'     => '08',
-		'label'  => __( 'Default "admin" Login Absent', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'Default "admin" Login Absent', 'launchgate' ),
 		'status' => ! $admin_user ? 'PASS' : 'WARN',
 		'detail' => ! $admin_user
-			? __( 'No user with login "admin" found.', 'eosite-prelaunch-qa-checklist' )
-			: __( 'Legacy username "admin" exists — migrate to custom admin login.', 'eosite-prelaunch-qa-checklist' ),
+			? __( 'No user with login "admin" found.', 'launchgate' )
+			: __( 'Legacy username "admin" exists - migrate to custom admin login.', 'launchgate' ),
 	);
 
 	// 9. Persistent Object Cache Drop-In
 	$has_obj_cache = wp_using_ext_object_cache();
 	$checks[]      = array(
 		'id'     => '09',
-		'label'  => __( 'Persistent Object Cache (Redis/Memcached)', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'Persistent Object Cache (Redis/Memcached)', 'launchgate' ),
 		'status' => $has_obj_cache ? 'PASS' : 'WARN',
 		'detail' => $has_obj_cache
-			? __( 'External object cache active.', 'eosite-prelaunch-qa-checklist' )
-			: __( 'Running uncached SQL option lookups — enable Redis/Memcached in production.', 'eosite-prelaunch-qa-checklist' ),
+			? __( 'External object cache active.', 'launchgate' )
+			: __( 'Running uncached SQL option lookups - enable Redis/Memcached in production.', 'launchgate' ),
 	);
 
 	// 10. Elementor External CSS Print Method
@@ -166,10 +166,10 @@ function eosite_prelaunch_qa_run_checks() {
 	$elem_active = defined( 'ELEMENTOR_VERSION' );
 	$checks[]    = array(
 		'id'     => '10',
-		'label'  => __( 'Elementor CSS Print Method', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'Elementor CSS Print Method', 'launchgate' ),
 		'status' => ( ! $elem_active || 'external' === $elem_css ) ? 'PASS' : 'WARN',
 		'detail' => ! $elem_active
-			? __( 'Elementor not active (lean native markup).', 'eosite-prelaunch-qa-checklist' )
+			? __( 'Elementor not active (lean native markup).', 'launchgate' )
 			: ( 'Method: ' . $elem_css . ' (recommended: external).' ),
 	);
 
@@ -190,10 +190,10 @@ function eosite_prelaunch_qa_run_checks() {
 	}
 	$checks[] = array(
 		'id'     => '11',
-		'label'  => __( 'Featured Images on Recent Pages/Posts', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'Featured Images on Recent Pages/Posts', 'launchgate' ),
 		'status' => 0 === $missing_thumbs ? 'PASS' : 'WARN',
 		'detail' => 0 === $missing_thumbs
-			? __( 'All sampled posts/pages declare thumbnails.', 'eosite-prelaunch-qa-checklist' )
+			? __( 'All sampled posts/pages declare thumbnails.', 'launchgate' )
 			: sprintf( '%d of %d sampled items lack featured thumbnails.', $missing_thumbs, count( $recent ) ),
 	);
 
@@ -201,20 +201,20 @@ function eosite_prelaunch_qa_run_checks() {
 	$tz       = (string) get_option( 'timezone_string', '' );
 	$checks[] = array(
 		'id'     => '12',
-		'label'  => __( 'Named IANA Timezone Configured', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'Named IANA Timezone Configured', 'launchgate' ),
 		'status' => '' !== $tz ? 'PASS' : 'WARN',
 		'detail' => '' !== $tz
 			? 'Timezone: ' . $tz
-			: __( 'Using raw UTC offset rather than named city timezone (e.g. Europe/Dublin).', 'eosite-prelaunch-qa-checklist' ),
+			: __( 'Using raw UTC offset rather than named city timezone (e.g. Europe/Dublin).', 'launchgate' ),
 	);
 
 	// 13. PHP 8.1+ Supported Runtime Check
 	$php_ok   = version_compare( PHP_VERSION, '8.1.0', '>=' );
 	$checks[] = array(
 		'id'     => '13',
-		'label'  => __( 'PHP 8.1+ Production Runtime', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'PHP 8.1+ Production Runtime', 'launchgate' ),
 		'status' => $php_ok ? 'PASS' : 'WARN',
-		'detail' => 'Running PHP ' . PHP_VERSION . ( $php_ok ? ' (modern OPcache & JIT ready).' : ' — upgrade to PHP 8.2/8.3 for faster TTFB.' ),
+		'detail' => 'Running PHP ' . PHP_VERSION . ( $php_ok ? ' (modern OPcache & JIT ready).' : ' - upgrade to PHP 8.2/8.3 for faster TTFB.' ),
 	);
 
 	// 14. Uploads Directory PHP Execution Hardening
@@ -223,34 +223,34 @@ function eosite_prelaunch_qa_run_checks() {
 	$uploads_guarded = ( '' !== $uploads_ht && file_exists( $uploads_ht ) );
 	$checks[]        = array(
 		'id'     => '14',
-		'label'  => __( 'Uploads Folder .htaccess Guard', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'Uploads Folder .htaccess Guard', 'launchgate' ),
 		'status' => $uploads_guarded ? 'PASS' : 'WARN',
 		'detail' => $uploads_guarded
-			? __( '.htaccess present inside wp-content/uploads.', 'eosite-prelaunch-qa-checklist' )
-			: __( 'No .htaccess inside wp-content/uploads (verify Nginx/Cloudflare blocks PHP execution there).', 'eosite-prelaunch-qa-checklist' ),
+			? __( '.htaccess present inside wp-content/uploads.', 'launchgate' )
+			: __( 'No .htaccess inside wp-content/uploads (verify Nginx/Cloudflare blocks PHP execution there).', 'launchgate' ),
 	);
 
 	// 15. WordPress File Editor Disabled (DISALLOW_FILE_EDIT)
 	$no_file_edit = defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT;
 	$checks[]     = array(
 		'id'     => '15',
-		'label'  => __( 'Theme/Plugin Editor Locked (DISALLOW_FILE_EDIT)', 'eosite-prelaunch-qa-checklist' ),
+		'label'  => __( 'Theme/Plugin Editor Locked (DISALLOW_FILE_EDIT)', 'launchgate' ),
 		'status' => $no_file_edit ? 'PASS' : 'WARN',
 		'detail' => $no_file_edit
-			? __( 'DISALLOW_FILE_EDIT is true.', 'eosite-prelaunch-qa-checklist' )
-			: __( 'Recommend adding define( \'DISALLOW_FILE_EDIT\', true ); in wp-config.php.', 'eosite-prelaunch-qa-checklist' ),
+			? __( 'DISALLOW_FILE_EDIT is true.', 'launchgate' )
+			: __( 'Recommend adding define( \'DISALLOW_FILE_EDIT\', true ); in wp-config.php.', 'launchgate' ),
 	);
 
 	return $checks;
 }
 
 /**
- * Register Tools -> Pre-Launch QA admin page.
+ * Register Tools -> LaunchGate QA admin page.
  */
 function eosite_prelaunch_qa_admin_menu() {
 	add_management_page(
-		__( 'EOSITE Pre-Launch QA', 'eosite-prelaunch-qa-checklist' ),
-		__( 'Pre-Launch QA', 'eosite-prelaunch-qa-checklist' ),
+		__( 'LaunchGate QA', 'launchgate' ),
+		__( 'LaunchGate QA', 'launchgate' ),
 		'manage_options',
 		'eosite-prelaunch-qa',
 		'eosite_prelaunch_qa_render_admin'
@@ -259,7 +259,7 @@ function eosite_prelaunch_qa_admin_menu() {
 add_action( 'admin_menu', 'eosite_prelaunch_qa_admin_menu' );
 
 /**
- * Render Tools -> Pre-Launch QA screen with Markdown client handoff report.
+ * Render Tools -> LaunchGate QA screen with Markdown client handoff report.
  */
 function eosite_prelaunch_qa_render_admin() {
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -276,38 +276,38 @@ function eosite_prelaunch_qa_render_admin() {
 	);
 
 	$md_lines = array(
-		'# Pre-Launch QA Audit: ' . home_url( '/' ),
+		'# LaunchGate QA Audit: ' . home_url( '/' ),
 		sprintf( 'Score: %d / %d checks passing (%s UTC)', $pass, count( $results ), gmdate( 'Y-m-d H:i' ) ),
 		'',
 	);
 	foreach ( $results as $row ) {
-		$md_lines[] = sprintf( '- **[%s]** `%s` — %s: %s', $row['status'], $row['id'], $row['label'], $row['detail'] );
+		$md_lines[] = sprintf( '- **[%s]** `%s` - %s: %s', $row['status'], $row['id'], $row['label'], $row['detail'] );
 	}
 	$markdown_report = implode( "\n", $md_lines );
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'EOSITE Pre-Launch QA & CWV Auditor (15 Checks)', 'eosite-prelaunch-qa-checklist' ); ?></h1>
+		<h1><?php esc_html_e( 'LaunchGate QA & CWV Auditor (15 Checks)', 'launchgate' ); ?></h1>
 		<p>
 			<?php
 			echo esc_html(
 				sprintf(
 					/* translators: 1: passing checks count, 2: total checks count */
-					__( 'Score: %1$d / %2$d checks passing.', 'eosite-prelaunch-qa-checklist' ),
+					__( 'Score: %1$d / %2$d checks passing.', 'launchgate' ),
 					$pass,
 					count( $results )
 				)
 			);
 			?>
-			<a href="https://eosite.com/tools/speed-audit/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Run 40-Point External Speed & SSL Check ->', 'eosite-prelaunch-qa-checklist' ); ?></a> |
-			<a href="https://eosite.com/pre-launch-wordpress-qa-audit/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Book Full Agency QA Walkthrough', 'eosite-prelaunch-qa-checklist' ); ?></a>
+			<a href="https://eosite.com/tools/speed-audit/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Run 40-Point External Speed & SSL Check ->', 'launchgate' ); ?></a> |
+			<a href="https://eosite.com/pre-launch-wordpress-qa-audit/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Book Full Agency QA Walkthrough', 'launchgate' ); ?></a>
 		</p>
 		<table class="widefat striped" style="max-width:980px;margin-top:14px;">
 			<thead>
 				<tr>
-					<th><?php esc_html_e( '#', 'eosite-prelaunch-qa-checklist' ); ?></th>
-					<th><?php esc_html_e( 'QA Vector', 'eosite-prelaunch-qa-checklist' ); ?></th>
-					<th><?php esc_html_e( 'Status', 'eosite-prelaunch-qa-checklist' ); ?></th>
-					<th><?php esc_html_e( 'Engineering Finding', 'eosite-prelaunch-qa-checklist' ); ?></th>
+					<th><?php esc_html_e( '#', 'launchgate' ); ?></th>
+					<th><?php esc_html_e( 'QA Vector', 'launchgate' ); ?></th>
+					<th><?php esc_html_e( 'Status', 'launchgate' ); ?></th>
+					<th><?php esc_html_e( 'Engineering Finding', 'launchgate' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -322,7 +322,7 @@ function eosite_prelaunch_qa_render_admin() {
 			</tbody>
 		</table>
 
-		<h2 style="margin-top:24px;"><?php esc_html_e( 'Client Handoff Markdown Summary', 'eosite-prelaunch-qa-checklist' ); ?></h2>
+		<h2 style="margin-top:24px;"><?php esc_html_e( 'Client Handoff Markdown Summary', 'launchgate' ); ?></h2>
 		<textarea readonly rows="10" class="large-text code" style="max-width:980px;"><?php echo esc_textarea( $markdown_report ); ?></textarea>
 	</div>
 	<?php
@@ -343,3 +343,4 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		}
 	);
 }
+

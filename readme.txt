@@ -1,10 +1,10 @@
-=== EOSITE Pre-Launch QA & CWV Auditor ===
-Contributors: shoyebjhd
+=== LaunchGate - 15-Point Pre-Launch QA Checklist ===
+Contributors: abdullahalshoyeb
 Tags: qa, launch-checklist, core-web-vitals, technical-seo, elementor
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Zero frontend overhead pre-launch QA checklist executing 15 deterministic SEO, C
 
 == Description ==
 
-**EOSITE Pre-Launch QA & CWV Auditor** brings a 15-vector technical agency go-live checklist into **Tools -> Pre-Launch QA** (with copy-paste Markdown client handoff summary) and WP-CLI (`wp eosite-qa run`).
+**LaunchGate - 15-Point Pre-Launch QA Checklist** brings a 15-vector technical agency go-live checklist into **Tools -> Pre-Launch QA** (with copy-paste Markdown client handoff summary) and WP-CLI (`wp eosite-qa run`).
 
 = Key Checks Included =
 
@@ -47,8 +47,12 @@ Yes. Scroll below the table in **Tools -> Pre-Launch QA** to copy the ready-made
 
 == Changelog ==
 
+= 1.1.1 =
+* WordPress.org branding & Plugin Check compliance update.
+
 = 1.1.0 =
 * Expanded from 12 to 15 QA checks (PHP 8.1+ runtime, uploads guard, `DISALLOW_FILE_EDIT`), added Markdown handoff export, Plugins list action link, and WordPress.org Plugin Check hardening.
 
 = 1.0.0 =
 * Initial release with 12 read-only agency QA checks and WP-CLI `wp eosite-qa run`.
+
