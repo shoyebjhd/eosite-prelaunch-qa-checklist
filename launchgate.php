@@ -3,7 +3,7 @@
  * Plugin Name:       LaunchGate
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Visual 25-point pre-launch production flight deck across Technical SEO, Performance, Security, Content & Server Runtime — plus live robots.txt/sitemap HTTP probes, expandable fix guidance, persistent 6-point manual agency QA sign-off, Printable PDF/Markdown Launch Certificate, and WP-CLI runner.
- * Version:           2.3.0
+ * Version:           2.3.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_PRELAUNCH_QA_VER', '2.3.0' );
+define( 'EOSITE_PRELAUNCH_QA_VER', '2.3.1' );
 define( 'LGATE_URL', plugin_dir_url( __FILE__ ) );
 define( 'LGATE_MANUAL_OPT', 'lgate_manual_qa_signoff' );
 
@@ -144,6 +144,7 @@ function eosite_prelaunch_qa_run_checks() {
 		'cat'    => 'Performance',
 		'label'  => __( 'wp_options Autoload Size', 'launchgate' ),
 		'status' => $autoload_kb <= 450 ? 'PASS' : ( $autoload_kb <= 800 ? 'WARN' : 'FAIL' ),
+		/* translators: %s: Total autoload option size in kilobytes. */
 		'detail' => sprintf( __( '%s KB loaded globally (ideal < 450 KB; WP cap 800 KB).', 'launchgate' ), $autoload_kb ),
 		'fix'    => __( 'Use Autoload Sentinel to inspect top bloated keys and set non-critical options to off.', 'launchgate' ),
 	);
@@ -327,7 +328,8 @@ function eosite_prelaunch_qa_run_checks() {
 		'cat'    => 'Runtime',
 		'label'  => __( 'Unused Themes Kept Minimal (<= 3)', 'launchgate' ),
 		'status' => $themes_count <= 3 ? 'PASS' : 'WARN',
-		'detail' => sprintf( '%d installed themes detected.', $themes_count ),
+		/* translators: %d: Count of installed WordPress themes. */
+		'detail' => sprintf( __( '%d installed themes detected.', 'launchgate' ), $themes_count ),
 		'fix'    => __( 'Remove unused third-party themes keeping only active theme + 1 default fallback.', 'launchgate' ),
 	);
 
@@ -339,7 +341,8 @@ function eosite_prelaunch_qa_run_checks() {
 		'cat'    => 'Performance',
 		'label'  => __( 'Post Revisions Footprint (< 500)', 'launchgate' ),
 		'status' => $rev_count < 500 ? 'PASS' : 'WARN',
-		'detail' => sprintf( '%d stored post revisions.', $rev_count ),
+		/* translators: %d: Number of stored post revision rows. */
+		'detail' => sprintf( __( '%d stored post revisions.', 'launchgate' ), $rev_count ),
 		'fix'    => __( 'Limit WP_POST_REVISIONS to 5 in wp-config.php.', 'launchgate' ),
 	);
 
@@ -412,8 +415,9 @@ function eosite_prelaunch_qa_render_admin() {
 	$notice_msg = '';
 	if ( isset( $_POST['lgate_save_manual'] ) && check_admin_referer( 'lgate_manual_nonce' ) ) {
 		$saved_manual = array();
+		$posted_man   = ( isset( $_POST['manual_checks'] ) && is_array( $_POST['manual_checks'] ) ) ? wp_unslash( $_POST['manual_checks'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		foreach ( $manual_items as $mkey => $mlabel ) {
-			if ( isset( $_POST['manual_checks'][ $mkey ] ) ) {
+			if ( ! empty( $posted_man[ $mkey ] ) ) {
 				$saved_manual[ $mkey ] = 1;
 			}
 		}

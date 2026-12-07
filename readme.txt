@@ -4,7 +4,7 @@ Tags: pre-launch checklist, site audit, launch checklist, qa, technical seo
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,9 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 2. Open **Tools -> LaunchGate QA** before launching staging sites to production.
 
 == Changelog ==
+
+= 2.3.1 =
+* Localized runtime check messages with translator comments, sanitized manual POST checkboxes cleanly, and added uninstall cleanup.
 
 = 2.3.0 =
 * Added 1-click Export Audit JSON button for automated CI/agency launch pipelines.
