@@ -37,4 +37,15 @@
 	if (printBtn) {
 		printBtn.addEventListener('click', function () { window.print(); });
 	}
+
+	var jsonBtn = document.getElementById('lg-export-json');
+	if (jsonBtn) {
+		jsonBtn.addEventListener('click', function () {
+			var blob = new Blob([jsonBtn.getAttribute('data-json') || '[]'], { type: 'application/json' });
+			var a = document.createElement('a');
+			a.href = URL.createObjectURL(blob);
+			a.download = 'launchgate-audit.json';
+			a.click();
+		});
+	}
 })();

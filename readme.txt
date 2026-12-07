@@ -4,7 +4,7 @@ Tags: pre-launch checklist, site audit, launch checklist, qa, technical seo
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,9 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 2. Open **Tools -> LaunchGate QA** before launching staging sites to production.
 
 == Changelog ==
+
+= 2.3.0 =
+* Added 1-click Export Audit JSON button for automated CI/agency launch pipelines.
 
 = 2.2.0 =
 * Added WP-Admin mobile & tablet responsiveness (`<= 782px`) across hero, category bars, and manual QA grid.

@@ -11,7 +11,8 @@
 .lg-btn-ghost { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); color: #fff; }
 .lg-kpi-grid { display: grid; grid-template-columns: 320px 1fr; gap: 14px; margin-bottom: 16px; }
 @media (max-width: 780px) { .lg-kpi-grid { grid-template-columns: 1fr; } }
-.lg-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+.lg-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(15,23,42,.04); transition: transform .15s ease, box-shadow .15s ease; }
+.lg-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(15,23,42,.08); }
 .lg-gauge-card { display: flex; align-items: center; gap: 16px; }
 .lg-ring { width: 72px; height: 72px; transform: rotate(-90deg); flex-shrink: 0; }
 .lg-ring-bg { fill: none; stroke: #e2e8f0; stroke-width: 9; }
